@@ -45,3 +45,7 @@ In addition to exercises, this project includes a random nutrient fruit menu fea
 Feel free to explore and enjoy the features of this Exercise project to enhance your fitness journey!
 
 Enjoy your exercise journey and stay healthy!
+
+## Exercise data
+
+Exercise data by [RepDB](https://repdb.co) ([license](https://github.com/sergei-argutin/exercise-dataset/blob/main/LICENSE-DATA.md)). The data and images ship with the app in `public/exercises.json` and `public/exercises/`, so exercise search needs no API key. The license requires this credit to stay visible and does not allow republishing the files as a standalone dataset.

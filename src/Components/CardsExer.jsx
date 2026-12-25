@@ -1,16 +1,16 @@
 import { Link } from "react-router-dom";
 import PropTypes from "prop-types";
+import ExerciseImage from "./ExerciseImage";
 
 function CardsExer({ result }) {
   return (
     <Link to={`/exercise/${result.id}`}>
-      <div className="w-[350px] m-auto mt-20 card card-compact bg-base-100 shadow-xl">
+      <div className="w-[350px] max-w-full m-auto mt-20 card card-compact bg-base-100 shadow-xl">
         <figure>
-          <img
-            src={result.gifUrl}
-            alt="Shoes"
-            className=" rounded-2xl"
-            loading="lazy"
+          <ExerciseImage
+            images={result.images}
+            name={result.name}
+            className="w-full rounded-2xl"
           />
         </figure>
         <div className="card-body">
@@ -27,7 +27,7 @@ function CardsExer({ result }) {
 CardsExer.propTypes = {
   result: PropTypes.shape({
     id: PropTypes.string.isRequired,
-    gifUrl: PropTypes.string.isRequired,
+    images: PropTypes.arrayOf(PropTypes.string).isRequired,
     target: PropTypes.string.isRequired,
     name: PropTypes.string.isRequired,
   }).isRequired,

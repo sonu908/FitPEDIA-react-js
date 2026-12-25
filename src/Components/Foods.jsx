@@ -6,7 +6,6 @@ import Footer from "./Footer";
 function Foods({ recipie }) {
   // const [Ingredients,setingredients] = useState([])
   // const Ingre = recipie.ingredients
-  console.log(recipie);
   return (
     <div>
       <img src={last} alt="" className="p-4 " />
@@ -20,12 +19,12 @@ function Foods({ recipie }) {
         muscle-building goals:
       </p>
 
-      <div className="flex mt-10 justify-evenly gap-16 p-16 border-x border-red-700">
-        <div className="w-2/4">
+      <div className="flex flex-col lg:flex-row mt-10 justify-evenly gap-16 p-4 lg:p-16 border-x border-red-700">
+        <div className="lg:w-2/4">
           <h1 className="text-4xl text-red-700">{recipie.name}</h1>
           <p>{recipie.description}</p>
           <div className="w-3/4">
-            <h1 className="text-3xl text-red-700 mt-6">Prepration</h1>
+            <h1 className="text-3xl text-red-700 mt-6">Preparation</h1>
             {recipie.steps.map((step, index) => (
               <h3 className="mt-3" key={index}>
                 {" "}
@@ -34,7 +33,7 @@ function Foods({ recipie }) {
             ))}
           </div>
         </div>
-        <div className="w-2/4">
+        <div className="lg:w-2/4">
           <p className="text-3xl text-red-700">ingredients</p>
           {recipie.ingredients.map((ingredient, index) => (
             <button
@@ -57,9 +56,10 @@ Foods.propTypes = {
     name: PropTypes.string.isRequired,
     image: PropTypes.string.isRequired,
     description: PropTypes.string.isRequired,
-    prepareTime: PropTypes.string.isRequired,
-    ingredients: PropTypes.string.isRequired,
-    steps: PropTypes.string.isRequired,
+    ingredients: PropTypes.arrayOf(
+      PropTypes.shape({ name: PropTypes.string.isRequired })
+    ).isRequired,
+    steps: PropTypes.arrayOf(PropTypes.string).isRequired,
     // name: PropTypes.string.isRequired,
     // name: PropTypes.string.isRequired,
   }).isRequired,

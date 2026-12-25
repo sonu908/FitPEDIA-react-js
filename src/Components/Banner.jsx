@@ -54,8 +54,8 @@ function Banner() {
     <div>
       <section className="h-full relative">
         <img src={BannerHome} alt="" />
-        <div className="absolute top-14 left-0 right-0 bottom-0 flex flex-col items-center bg-transparent">
-          <h1 className="mt-9 text-6xl">{quoteBanner}</h1>
+        <div className="absolute top-0 lg:top-14 left-0 right-0 bottom-0 flex flex-col items-center bg-transparent">
+          <h1 className="mt-2 lg:mt-9 text-2xl md:text-4xl lg:text-6xl text-center">{quoteBanner}</h1>
         </div>
       </section>
     </div>

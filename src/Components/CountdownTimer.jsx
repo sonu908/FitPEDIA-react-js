@@ -13,7 +13,7 @@ function CountdownTimer() {
 
     if (isRunning) {
       timer = setInterval(() => {
-        setCountdownValue((prevValue) => prevValue - 1);
+        setCountdownValue((prevValue) => Math.max(prevValue - 1, 0));
       }, 1000);
     }
 
@@ -22,7 +22,12 @@ function CountdownTimer() {
     };
   }, [isRunning]);
 
+  useEffect(() => {
+    if (countdownValue === 0) setIsRunning(false);
+  }, [countdownValue]);
+
   const handleStart = () => {
+    if (countdownValue === 0) setCountdownValue(60);
     setIsRunning(true);
   };
 
@@ -35,15 +40,15 @@ function CountdownTimer() {
   };
 
   return (
-    <div className="text-center border-red-700 border rounded-2xl p-6 w-1/4 cursor-grab">
+    <div className="text-center border-red-700 border rounded-2xl p-6 w-fit cursor-grab">
      <p className=" tracking-widest">Lets do it !</p>
       <div className="gap-3 text-center flex m-auto">
-        <AiFillPlayCircle className="text-8xl" onClick={handleStart} />
+        <AiFillPlayCircle className="text-6xl sm:text-8xl shrink-0" onClick={handleStart} />
         <div>
-        <span className="countdown font-mono text-8xl text-red-700">
+        <span className="countdown font-mono text-6xl sm:text-8xl text-red-700">
           <span style={{ "--value": countdownValue }}></span>
         </span>
-      </div>        <AiOutlineReload className="text-8xl" onClick={reset} />
+      </div>        <AiOutlineReload className="text-6xl sm:text-8xl shrink-0" onClick={reset} />
       </div>
     </div>
   );

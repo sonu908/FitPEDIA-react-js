@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Nav from "./Nav";
-import { FetchSearch, exerciseOptions } from "../utilities/Search";
+import { loadExercises, searchExercises } from "../utilities/Search";
 import CardsExer from "./CardsExer";
 import Pagination from "@mui/material/Pagination";
 import Stack from "@mui/material/Stack";
@@ -13,6 +13,10 @@ function Home() {
   const [bodyparts, setBodyparts] = useState([]);
 
   const [searchResults, setSearchResults] = useState([]);
+
+  const [message, setMessage] = useState("");
+
+  const resultsRef = useRef(null);
 
   const [CurrentPage, setCurrentPage] = useState(1);
 
@@ -28,69 +32,75 @@ function Home() {
 
   const paginate = (e, value) => {
     setCurrentPage(value);
-    window.scrollTo({ top: 1000, behavior: "smooth" });
   };
 
-  const fetchData = async () => {
-    const data_all_exercise = await FetchSearch(
-      "https://exercisedb.p.rapidapi.com/exercises/",
-      exerciseOptions
-    );
-    // Handle the fetched data here
-    const filtered = Array.isArray(data_all_exercise)
-      ? data_all_exercise.filter((workout) =>
-          workout.name.toLowerCase().includes(input) ||
-          workout.bodyPart.toLowerCase().includes(input) ||
-          workout.equipment.toLowerCase().includes(input) ||
-          workout.target.toLowerCase().includes(input)
-        )
-      : [];
-    console.log(searchResults);
-    setSearchResults(filtered);
+  const search = async (text) => {
+    try {
+      const found = searchExercises(await loadExercises(), text);
+      setSearchResults(found);
+      setCurrentPage(1);
+      setMessage(found.length ? "" : `No exercises found for "${text}"`);
+    } catch (error) {
+      console.error(error);
+      setSearchResults([]);
+      setMessage("Could not load exercises. Please try again.");
+    }
   };
+
+  // Scroll once the new results are on the page
+  useEffect(() => {
+    if (searchResults.length) {
+      resultsRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [searchResults, CurrentPage]);
 
   useEffect(() => {
-    const equipMent = async () => {
-      const data = await FetchSearch(
-        "https://exercisedb.p.rapidapi.com/exercises/equipmentList",
-        exerciseOptions
-      );
-
-      console.log(data, "first log");
-      setBodyparts(data);
-    };
-    equipMent();
+    // Quick search buttons: equipment used by at least 4 exercises, most used first
+    loadExercises()
+      .then((exercises) => {
+        const counts = {};
+        exercises.forEach(({ equipment }) => {
+          counts[equipment] = (counts[equipment] || 0) + 1;
+        });
+        setBodyparts(
+          Object.keys(counts)
+            .filter((equipment) => counts[equipment] >= 4)
+            .sort((a, b) => counts[b] - counts[a])
+        );
+      })
+      .catch((error) => {
+        console.error(error);
+        setMessage("Could not load exercises. Please try again.");
+      });
   }, []);
 
   return (
     <div className="p-7">
       <Nav />
       <Banner />
-      <section className="relative">
-        <img src={HomeTWO} alt="" className="mt-9 rounded-xl w-full" />
-        <section className="absolute top-0 left-0 right-0 bottom-0  bg-transparent">
-          <div className="w-2/4 bg-transparent">
+      <section className="lg:grid">
+        <img src={HomeTWO} alt="" className="mt-9 rounded-xl w-full lg:[grid-area:1/1]" />
+        <section className="relative lg:[grid-area:1/1] bg-transparent">
+          <div className="lg:w-2/4 bg-transparent">
             <p className=" text-xl mt-6 tracking-widest">
               Discover a wide range of equipment options designed to target
               specific muscle groups effectively.{" "}
               <span className=" text-red-700">
-                specific muscle groups effectively. From dumbbells and barbells
-                for overall strength to resistance bands for isolated muscle
-                activation, specific muscle groups effectively.{" "}
+                From dumbbells and barbells for overall strength to resistance
+                bands for isolated muscle activation,{" "}
               </span>{" "}
               our equipment selection caters to diverse workout preferences
             </p>
             <p className="mt-6 text-xl text-red-700 tracking-widest">
               Kickstart with these :{" "}
             </p>
-            <div className=" bg-transparent max-w-[70%] ">
+            <div className=" bg-transparent lg:max-w-[70%] ">
                 {Array.isArray(bodyparts)
                   ? bodyparts.map((bodypart, index) => (
                       <button
                         onClick={() => {
                           setInput(bodypart);
-                          fetchData();
-                          window.scrollTo({ top: 1800, behavior: "smooth" });
+                          search(bodypart);
                         }}
                         className="btn btn-outline m-3 bg-transparent tracking-widest hover:bg-red-700 hover:text-white"
                         key={index}
@@ -105,7 +115,12 @@ function Home() {
       </section>
 
       <section>
-        <div>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            search(input);
+          }}
+        >
           <p className="text-center text-2xl tracking-widest mt-14">
             search for
             <span className=" text-red-700 ">
@@ -122,17 +137,23 @@ function Home() {
           />
           <div className=" text-center">
             <button
+              type="submit"
               className="h-[40px] p-2 mt-4 w-[150px] text-white tracking-widest rounded-xl bg-gradient-to-r from-red-700 to-red-400"
-              onClick={fetchData}
             >
               Search
             </button>
           </div>
-        </div>
+        </form>
       </section>
-      <div className="grid grid-cols-3 animate-fade-up animate-once animate-ease-in-out">
-        {CurrentExercise.map((result, index) => (
-          <CardsExer key={index} result={result} />
+      {message && (
+        <p className="text-center text-2xl tracking-widest mt-14">{message}</p>
+      )}
+      <div
+        ref={resultsRef}
+        className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-4 animate-fade-up animate-once animate-ease-in-out"
+      >
+        {CurrentExercise.map((result) => (
+          <CardsExer key={result.id} result={result} />
         ))}
       </div>
       <Stack spacing={2} alignItems="center" className="flex">

@@ -12,6 +12,12 @@ function Footer() {
            Fitness since 1992
         </p>
         <p>Copyright © 2023 - All right reserved</p>
+        <p>
+          Exercise data by{" "}
+          <a href="https://repdb.co" target="_blank" rel="noopener noreferrer nofollow" className="underline">
+            RepDB (repdb.co)
+          </a>
+        </p>
       </div>
       <div>
         <div className="grid grid-flow-col gap-4">

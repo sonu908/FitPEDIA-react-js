@@ -1,15 +1,29 @@
-export const exerciseOptions = {
-  method: "GET",
+// Exercise data and images ship with the app (public/exercises.json and
+// public/exercises/), so there is no API key, quota or endpoint to break.
+let request;
 
-  headers: {
-    "X-RapidAPI-Key": "f8b4715b19msh2fb3ea4b0c7d4d9p10516cjsne92f624e6298",
-    "X-RapidAPI-Host": "exercisedb.p.rapidapi.com",
-  },
+export const loadExercises = () => {
+  request ??= fetch("/exercises.json")
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`Could not load exercises (${response.status})`);
+      }
+      return response.json();
+    })
+    .catch((error) => {
+      request = undefined; // allow a retry
+      throw error;
+    });
+
+  return request;
 };
 
-export const FetchSearch = async (url, options) => {
-  const response = await fetch(url, options);
-  const data = await response.json();
+export const searchExercises = (exercises, text) => {
+  const query = text.trim().toLowerCase();
 
-  return data;
+  return exercises.filter((workout) =>
+    ["name", "bodyPart", "equipment", "target", "category"].some((field) =>
+      workout[field].toLowerCase().includes(query)
+    )
+  );
 };
