@@ -21,13 +21,13 @@ function Footer() {
       </div>
       <div>
         <div className="grid grid-flow-col gap-4">
-          <a href='https://github.com/sonu908' target="_blank" rel="noopener noreferrer">
+          <a className="max-lg:p-3" href='https://github.com/sonu908' target="_blank" rel="noopener noreferrer">
             <AiFillGithub className='text-xl'/>
           </a>
-          <a href='https://www.linkedin.com/in/sonu908/' target="_blank" rel="noopener noreferrer">
+          <a className="max-lg:p-3" href='https://www.linkedin.com/in/sonu908/' target="_blank" rel="noopener noreferrer">
           <AiFillLinkedin className='text-xl' />
           </a>
-         <a href='https://www.instagram.com/s0.n.u/' target="_blank" rel="noopener noreferrer"> <AiFillInstagram className='text-xl'/></a>
+         <a className="max-lg:p-3" href='https://www.instagram.com/s0.n.u/' target="_blank" rel="noopener noreferrer"> <AiFillInstagram className='text-xl'/></a>
         </div>
       </div>
     </footer>
