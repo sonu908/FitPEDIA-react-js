@@ -69,7 +69,7 @@ function ViewCard() {
       <Nav />
       {exerciseData ? (
         <div className=" mt-8">
-          <section className="flex flex-col gap-6 lg:flex-row p-4">
+          <section className="flex flex-col gap-6 lg:flex-row p-1 lg:p-4">
             <div className="col lg:w-1/2 flex justify-center items-start">
               <ExerciseImage
                 images={exerciseData.images}
@@ -81,14 +81,14 @@ function ViewCard() {
             <div className="col lg:w-1/2 bg-transparent float-left flex-col justify-evenly">
               <h1 className="text-red-700 text-4xl">{exerciseData.name}</h1>
               <h1> Equipment : {exerciseData.equipment} </h1>
-              <div className="mt-4 p-3">
+              <div className="mt-4 lg:p-3">
                 <p>target</p>
-                <div className="flex flex-wrap gap-4">
-                <button className="h-[40px] p-2 min-w-[150px] text-white tracking-widest rounded-xl bg-gradient-to-r from-red-700 to-red-400">
+                <div className="flex flex-wrap gap-2 lg:gap-4">
+                <button className="h-[40px] p-2 min-w-[110px] lg:min-w-[150px] text-white tracking-widest rounded-xl bg-gradient-to-r from-red-700 to-red-400">
                   {" "}
                   {exerciseData.target}{" "}
                 </button>
-                <button className="h-[40px] p-2 w-[150px] text-white tracking-widest rounded-xl bg-gradient-to-r from-red-700 to-red-400">
+                <button className="h-[40px] p-2 min-w-[110px] lg:w-[150px] text-white tracking-widest rounded-xl bg-gradient-to-r from-red-700 to-red-400">
                   {exerciseData.bodyPart}
                 </button>
                 </div>
@@ -98,7 +98,9 @@ function ViewCard() {
                   <li key={index}>{step}</li>
                 ))}
               </ol>
-              <CountdownTimer/>
+              <div className="flex justify-center lg:block">
+                <CountdownTimer/>
+              </div>
             </div>
           </section>
           {recipie ? (
