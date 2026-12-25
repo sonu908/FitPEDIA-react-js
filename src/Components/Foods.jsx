@@ -9,21 +9,21 @@ function Foods({ recipie }) {
   return (
     <div>
       <img src={last} alt="" className="p-4 " />
-      <p className="border-x border-red-700 text-4xl p-5">
+      <p className="border-x border-red-700 text-xl lg:text-4xl p-4 lg:p-5">
         {" "}
         Proper{" "}
         <span className="text-red-700">
           nutrition plays a crucial role in supporting muscle growth
         </span>{" "}
-        and overall fitness.High-protein dishes that can help support your
+        and overall fitness. High-protein dishes that can help support your
         muscle-building goals:
       </p>
 
-      <div className="flex flex-col lg:flex-row mt-10 justify-evenly gap-16 p-4 lg:p-16 border-x border-red-700">
+      <div className="flex flex-col lg:flex-row mt-4 lg:mt-10 justify-evenly gap-8 lg:gap-16 p-4 lg:p-16 border-x border-red-700">
         <div className="lg:w-2/4">
-          <h1 className="text-4xl text-red-700">{recipie.name}</h1>
+          <h1 className="text-3xl lg:text-4xl text-red-700">{recipie.name}</h1>
           <p>{recipie.description}</p>
-          <div className="w-3/4">
+          <div className="lg:w-3/4">
             <h1 className="text-3xl text-red-700 mt-6">Preparation</h1>
             {recipie.steps.map((step, index) => (
               <h3 className="mt-3" key={index}>
@@ -38,12 +38,22 @@ function Foods({ recipie }) {
           {recipie.ingredients.map((ingredient, index) => (
             <button
               key={index}
-              className="min-h-[60px] max-h-[60px] overflow-hidden p-2 m-2 gap-3 w-[100px] text-white rounded-xl bg-gradient-to-r border-red-700 border bg-transparent hover:bg-red-700"
+              className="align-top min-h-[44px] lg:min-h-[60px] max-h-[60px] overflow-hidden px-3 lg:px-2 py-2 m-1 lg:m-2 gap-3 lg:w-[100px] text-white rounded-xl bg-gradient-to-r border-red-700 border bg-transparent hover:bg-red-700"
             >
               {ingredient.name}
             </button>
           ))}
-          <img src={recipie.image} className="rounded-2xl" alt="" />
+          {/* The recipe image host rejects requests that carry a referrer */}
+          <img
+            key={recipie.image}
+            referrerPolicy="no-referrer"
+            src={recipie.image}
+            className="rounded-2xl max-lg:mt-4 max-lg:w-full max-lg:max-h-[380px] max-lg:object-cover"
+            alt={recipie.name}
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
+          />
         </div>
       </div>
       <Footer />
