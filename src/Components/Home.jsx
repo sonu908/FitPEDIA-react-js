@@ -75,14 +75,14 @@ function Home() {
   }, []);
 
   return (
-    <div className="p-7">
+    <div className="p-4 lg:p-7">
       <Nav />
       <Banner />
       <section className="lg:grid">
-        <img src={HomeTWO} alt="" className="mt-9 rounded-xl w-full lg:[grid-area:1/1]" />
+        <img src={HomeTWO} alt="" className="mt-4 lg:mt-9 rounded-xl w-full lg:[grid-area:1/1]" />
         <section className="relative lg:[grid-area:1/1] bg-transparent">
           <div className="lg:w-2/4 bg-transparent">
-            <p className=" text-xl mt-6 tracking-widest">
+            <p className="text-base lg:text-xl mt-4 lg:mt-6 tracking-widest">
               Discover a wide range of equipment options designed to target
               specific muscle groups effectively.{" "}
               <span className=" text-red-700">
@@ -102,7 +102,7 @@ function Home() {
                           setInput(bodypart);
                           search(bodypart);
                         }}
-                        className="btn btn-outline m-3 bg-transparent tracking-widest hover:bg-red-700 hover:text-white"
+                        className="btn btn-outline h-10 min-h-0 px-3 m-1 lg:h-12 lg:px-4 lg:m-3 bg-transparent tracking-widest hover:bg-red-700 hover:text-white"
                         key={index}
                       >
                         {bodypart}
@@ -121,7 +121,7 @@ function Home() {
             search(input);
           }}
         >
-          <p className="text-center text-2xl tracking-widest mt-14">
+          <p className="text-center text-xl lg:text-2xl tracking-widest mt-8 lg:mt-14">
             search for
             <span className=" text-red-700 ">
               {" "}
@@ -150,16 +150,25 @@ function Home() {
       )}
       <div
         ref={resultsRef}
-        className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-4 animate-fade-up animate-once animate-ease-in-out"
+        className="grid grid-cols-2 md:grid-cols-3 gap-x-3 lg:gap-x-4 scroll-mt-4 animate-fade-up animate-once animate-ease-in-out"
       >
         {CurrentExercise.map((result) => (
           <CardsExer key={result.id} result={result} />
         ))}
       </div>
-      <Stack spacing={2} alignItems="center" className="flex">
+      <Stack spacing={2} alignItems="center" className="flex mt-8">
         {searchResults.length > 9 && (
           <Pagination
             color="primary"
+            siblingCount={0}
+            sx={{
+              "& .MuiPaginationItem-root": { color: "white" },
+              "& .MuiPaginationItem-root.Mui-selected": {
+                backgroundColor: "#b91c1c",
+              },
+              // App.css paints every element black, which hid the page numbers
+              "& .MuiTouchRipple-root": { backgroundColor: "transparent" },
+            }}
             count={Math.ceil(searchResults.length / ResultsPerpage)}
             page={CurrentPage}
             onChange={paginate}
